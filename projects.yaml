@@ -1,0 +1,60 @@
+# Everything the assistant knows about comes from this file.
+# Paths are relative to the project root (portfolio-ai/).
+
+owner:
+  name: Gaurav Malviya
+  title: AI / ML Engineer
+  email: gaurav-malviya@outlook.com
+  linkedin: https://www.linkedin.com/in/gaurav-malviya/
+
+projects:
+  - id: federated-learning
+    name: Federated vs Centralized Learning (MSc dissertation)
+    year: 2025
+    summary: >
+      MSc dissertation at Cardiff University comparing federated and centralized training
+      for tissue classification on TissueMNIST, with EfficientNet-B7 and ResNet-18,
+      IID and non-IID (Dirichlet) client splits, and AutoKeras model search.
+    tech:
+      languages: [Python]
+      frameworks: [TensorFlow, Keras, AutoKeras, KerasTuner, Flower, scikit-learn]
+      models: [EfficientNet-B7, ResNet-18]
+      methods: [Federated Learning, FedAvg, IID and non-IID (Dirichlet) data splits]
+      dataset: [TissueMNIST]
+    path: data/projects/federated-learning
+    skip_pages:
+      Master_Dissertation.pdf: [4, 5, 6, 7, 71, 72, 73]   # acknowledgment, contents, references
+
+  - id: stock-volatility
+    name: Stock Price Forecasting with Stacked LSTM
+    year: 2019
+    summary: >
+      Bachelor's project: an LSTM recurrent neural network that forecasts the closing
+      price of a stock from 60-day windows of open, high, low, close and volume.
+    tech:
+      languages: [Python]
+      frameworks: [Keras, TensorFlow, pandas, scikit-learn, matplotlib]
+      models: [Stacked LSTM]
+    path: data/projects/stock-volatility
+
+  - id: perfume-microservices
+    name: Perfume Shop Microservices
+    year: 2022
+    summary: >
+      Two Spring Boot microservices for a perfume e-commerce site: a perfume service and
+      a user service for buyers and sellers, with carts, favourites and seller management.
+    tech:
+      languages: [Java]
+      frameworks: [Spring Boot, Spring Data JPA, Hibernate]
+      database: [MySQL]
+      API: [REST]
+      build_tool: [Maven]
+    path: data/projects/perfume-microservices
+
+  # Add your main projects when their code is available, e.g.:
+  # - id: evidencematch
+  #   name: EvidenceMatch — Resume RAG Matcher
+  #   year: 2026
+  #   summary: Matches resumes to UK job adverts by demonstrated evidence, not keywords.
+  #   tech: [Python, FastAPI, PostgreSQL, pgvector, Redis, Celery, cross-encoder]
+  #   repo: https://github.com/YOUR-HANDLE/evidencematch

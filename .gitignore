@@ -1,0 +1,23 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# private content
+data/projects/
+data/cv/
+data/chroma/
+
+# not published yet
+backend/agent/
+
+# Python, editor, OS
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.DS_Store
+
+# logs and exports with visitor data
+*.csv
+exports/

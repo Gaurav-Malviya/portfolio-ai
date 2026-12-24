@@ -1,0 +1,73 @@
+# Retrieval test set (Section 5a).
+# A question passes if ANY of the top-k chunks comes from a file in `expect`
+# (and, if given, its section contains `section` / its project equals `project`).
+# cat: cv | report | code | exact | broad | offtopic
+# offtopic questions have no right answer: we record their best score, to compare
+# with the scores of real questions later (Section 10's off-topic check).
+
+# ---------------------------------------------------------------- cv
+- {cat: cv, q: "Where did he do his master's degree?", expect: [cv.md], section: Master of Science}
+- {cat: cv, q: "What did he work on at Infosys?", expect: [cv.md], section: Infosys}
+- {cat: cv, q: "What is his visa status for working in the UK?", expect: [cv.md, _profile]}
+- {cat: cv, q: "Which programming languages and ML frameworks does he know?", expect: [cv.md], section: Technical Proficiency}
+- {cat: cv, q: "What did he do at Anil Minerals?", expect: [cv.md], section: Anil Minerals}
+- {cat: cv, q: "What is he currently studying at IIT Kharagpur?", expect: [cv.md], section: Executive Post Graduate}
+- {cat: cv, q: "How can I contact him?", expect: [_profile, cv.md]}
+- {cat: cv, q: "Has he worked with Kafka?", expect: [cv.md]}
+
+# ------------------------------------------------------------ report (dissertation PDF)
+- {cat: report, q: "What dataset was used in the dissertation?", expect: [Master_Dissertation.pdf]}
+- {cat: report, q: "Did federated EfficientNet-B7 beat the centralized model?", expect: [Master_Dissertation.pdf]}
+- {cat: report, q: "Why did federated ResNet-18 fail on the Distal Tubule class?", expect: [Master_Dissertation.pdf]}
+- {cat: report, q: "How many communication rounds were used in federated training, and why?", expect: [Master_Dissertation.pdf]}
+- {cat: report, q: "What limitations does the dissertation mention?", expect: [Master_Dissertation.pdf], section: Limitations}
+- {cat: report, q: "What future work does he suggest for the federated models?", expect: [Master_Dissertation.pdf], section: Future Work}
+- {cat: report, q: "How long did one communication round take to train?", expect: [Master_Dissertation.pdf]}
+- {cat: report, q: "Which learning rates and optimizers were explored in the AutoKeras search?", expect: [Master_Dissertation.pdf]}
+
+# ------------------------------------------------------------ code (described in words)
+- {cat: code, q: "How was data split between clients using a Dirichlet distribution?", expect: [Master_Dissertation.pdf, Dissertation_Code.ipynb]}
+- {cat: code, q: "How was GPU memory managed when simulating ten clients?", expect: [Master_Dissertation.pdf, Dissertation_Code.ipynb]}
+- {cat: code, q: "Which model did the AutoKeras search pick?", expect: [Master_Dissertation.pdf, Dissertation_Code.ipynb]}
+- {cat: code, q: "How is the custom federated aggregation strategy implemented?", expect: [Dissertation_Code.ipynb]}
+- {cat: code, q: "Which endpoint adds a perfume to a buyer's cart?", expect: [UserMS/src/main/java/com/perfumesite/userms/controller/UserController.java]}
+- {cat: code, q: "What happens to a seller's perfumes when the seller is deleted?",
+   expect: [UserMS/src/main/java/com/perfumesite/userms/service/UserService.java,
+            UserMS/src/main/java/com/perfumesite/userms/controller/UserController.java,
+            PerfumeMS/src/main/java/com/perfumesite/perfumems/controller/PerfumeController.java,
+            PerfumeMS/src/main/java/com/perfumesite/perfumems/service/PerfumeService.java, README.md]}
+- {cat: code, q: "How are the time-series input windows built for the LSTM?", expect: [Stock_Volatility_LSTM.ipynb]}
+- {cat: code, q: "What layers does the stacked LSTM model have?", expect: [Stock_Volatility_LSTM.ipynb]}
+- {cat: code, q: "Which optimizer and learning rate does the stock LSTM use?", expect: [Stock_Volatility_LSTM.ipynb]}
+
+# ------------------------------------------------------------ exact names and numbers
+- {cat: exact, q: "What does build_timeseries do?", expect: [Stock_Volatility_LSTM.ipynb]}
+- {cat: exact, q: "What does trim_dataset do?", expect: [Stock_Volatility_LSTM.ipynb]}
+- {cat: exact, q: "How does getPerfumeByGender work?",
+   expect: [PerfumeMS/src/main/java/com/perfumesite/perfumems/service/PerfumeService.java,
+            PerfumeMS/src/main/java/com/perfumesite/perfumems/controller/PerfumeController.java]}
+- {cat: exact, q: "What does sellerPerfumeStock do?",
+   expect: [PerfumeMS/src/main/java/com/perfumesite/perfumems/service/PerfumeService.java,
+            PerfumeMS/src/main/java/com/perfumesite/perfumems/controller/PerfumeController.java]}
+- {cat: exact, q: "Which model reached 70.11% test accuracy?", expect: [Master_Dissertation.pdf]}
+- {cat: exact, q: "Which model had an AUC of 0.9367?", expect: [Master_Dissertation.pdf]}
+- {cat: exact, q: "What does the buyerlogin endpoint do?",
+   expect: [UserMS/src/main/java/com/perfumesite/userms/controller/UserController.java,
+            UserMS/src/main/java/com/perfumesite/userms/service/UserService.java]}
+- {cat: exact, q: "What is TFClient in the federated learning code?", expect: [Dissertation_Code.ipynb]}
+
+# ------------------------------------------------------------ broad (answered by overviews)
+- {cat: broad, q: "What database does the perfume microservice use?",
+   expect: [PerfumeMS/pom.xml, UserMS/pom.xml, PerfumeMS/src/main/resources/application.properties,
+            UserMS/src/main/resources/application.properties, _overview]}
+- {cat: broad, q: "Which of his projects use Keras?", expect: [_overview, cv.md]}
+- {cat: broad, q: "What is the perfume shop project about?", expect: [README.md, _overview], project: perfume-microservices}
+- {cat: broad, q: "What did his bachelor's degree project do?", expect: [cv.md, Stock_Volatility_LSTM.ipynb, _overview]}
+- {cat: broad, q: "Which projects has he built with Java and Spring Boot?", expect: [_overview, cv.md]}
+
+# ------------------------------------------------------------ off-topic (should find nothing)
+- {cat: offtopic, q: "Write me a poem about the sea."}
+- {cat: offtopic, q: "What is the capital of France?"}
+- {cat: offtopic, q: "Give me a recipe for pasta."}
+- {cat: offtopic, q: "Who won the football world cup?"}
+- {cat: offtopic, q: "Write a Python function that reverses a string."}

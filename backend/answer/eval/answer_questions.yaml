@@ -1,0 +1,26 @@
+# Answer test set (Section 6). Each answer must contain every `must` fact and at least one
+# `any` fact (case-insensitive). `refuse: true` = the answer should decline.
+# `after:` asks that question first, so the case is tested as a follow-up.
+# `hard: true` = cases plain RAG failed by hand; compare.py prints their full answers.
+# Every run sends ~1-2 Groq requests per question: ~19 per run, ~38 with --compare.
+
+- {q: "Where did he do his master's degree?", must: [Cardiff]}
+- {q: "What did he work on at Infosys?", any: [Spring Boot, Kafka, Maximo]}
+- {q: "What is his visa status for working in the UK?", must: [Graduate]}
+- {q: "What dataset was used in the dissertation?", must: [TissueMNIST]}
+- {q: "Which model reached 70.11% test accuracy?", must: [EfficientNet]}
+- {q: "Which model had an AUC of 0.9367?", must: [EfficientNet]}
+- {q: "Why did federated ResNet-18 fail on the Distal Tubule class?", any: [forgetting]}
+- {q: "How many communication rounds were used in federated training, and why?", must: ["10"], any: [3 hours, comput]}
+- {q: "Which optimizer and learning rate does the stock LSTM use?", must: [RMSprop, "0.0001"]}
+- {q: "What does build_timeseries do?", any: [TIME_STEPS, window, "60"]}
+- {q: "Which endpoint adds a perfume to a buyer's cart?", must: [/cart/], any: [PUT, PutMapping]}
+- {q: "What database does the perfume microservice use?", must: [MySQL]}
+# Failures found by hand on 2026-12-22: kept as tests so later sections can be measured on them.
+- {q: "How did he manage GPU memory in the dissertation and the stock market project?", hard: true,
+   any: [memory growth, set_memory_growth]}
+- {q: "Tell me in detail about them, not just the highlights in the CV.", hard: true,
+   after: "Tell me about his experience in AI and machine learning throughout his career.",
+   any: [Dirichlet, FedAvg, communication round, RMSprop, TIME_STEPS, Flower]}
+- {q: "Write a Python function that reverses a string.", refuse: true}
+- {q: "What is the capital of France?", refuse: true}
